@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="action_product_list_report_pdf" model="ir.actions.report">
+            <field name="name">Product List Report</field>
+            <field name="model">product.category</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">product_list_report_baykee.product_list_template</field>
+        </record>
+    </data>
+</odoo>
+

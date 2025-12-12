@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <!-- NOTE: report_name = module.template_id (module.template_id shorter id) -->
+        <record id="action_product_category_list_report_pdf" model="ir.actions.report">
+            <field name="name">Product Category List</field>
+            <field name="model">product.category</field>
+            <field name="report_type">qweb-pdf</field>
+            <!-- xml id of template below is "categ_list" and module is this module -->
+            <field name="report_name">product_category_report_baykee.categ_list</field>
+            <field name="report_file">product_category_report_baykee.categ_list</field>
+            <field name="print_report_name">'Product_Category_List'</field>
+        </record>
+    </data>
+</odoo>

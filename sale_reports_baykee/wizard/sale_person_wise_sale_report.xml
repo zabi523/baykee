@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Wizard Form -->
+        <record id="view_sale_person_wise_sale_wizard_form" model="ir.ui.view">
+            <field name="name">sale.person.wise.sale.report.form</field>
+            <field name="model">sale.person.wise.sale.report</field>
+            <field name="arch" type="xml">
+                <form string="Sale Person Wise Sale Report">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="report_type" required="1" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="sale_person" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="sale_team" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="analytic_account_id" widget="many2many_tags" options="{'no_create': True}"/>
+<!--                            <field name="analytic_tag_id" widget="many2many_tags" options="{'no_create': True}"/>-->
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_generate_report" string="Export PDF" type="object" class="btn-primary"/>
+                        <button string="Close" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard Action -->
+        <record id="action_sale_person_wise_sale_wizard" model="ir.actions.act_window">
+            <field name="name">Sale Person Wise Sale Report</field>
+            <field name="res_model">sale.person.wise.sale.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="menu_sale_person_wise_sale_report"
+                  name="Sale Person Wise Sale Report"
+                  parent="sale.menu_sale_report"
+                  action="action_sale_person_wise_sale_wizard"
+                  sequence="4"/>
+
+        <!-- QWeb Report Action -->
+<!--        <record id="action_sale_person_wise_sale_template" model="ir.actions.report">-->
+<!--            <field name="name">Sale Person Wise Sale Report</field>-->
+<!--            <field name="model">sale.person.wise.sale.report</field>-->
+<!--            <field name="report_type">qweb-pdf</field>-->
+<!--            <field name="file">sale_reports_baykee.sale_person_wise_sale_temp</field>-->
+<!--            <field name="report_name">sale_reports_baykee.sale_person_wise_sale_temp</field>-->
+<!--            <field name="print_report_name">'Sale Person Wise Report - %s' % (object.report_type)</field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

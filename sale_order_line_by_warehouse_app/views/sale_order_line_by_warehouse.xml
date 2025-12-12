@@ -1,0 +1,39 @@
+<odoo>
+    <data>
+        <!-- Settings -->
+        <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+            <field name="name">res.config.settings.form.inherit.warehouse</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//block[@name='quotation_order_setting_container']" position="inside">
+                    <setting id="allow_warehouse_setting" string="Allow Warehouse per Order Line"
+                             help="Allow different warehouse selection on each sale order line.">
+                        <field name="allow_warehouse"/>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_order_form_inherit_warehouse" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.warehouse</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Inject into Order Line List -->
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+                    <field name="warehouse_id"
+                           modifiers="{'invisible': [('company_id.allow_warehouse', '=', False)]}"/>
+                </xpath>
+
+                <!-- Inject into Order Line Form -->
+                <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
+                    <field name="warehouse_id"
+                           modifiers="{'invisible': [('company_id.allow_warehouse', '=', False)]}"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,97 @@
+<odoo>
+    <data>
+
+        <!-- Main report template -->
+        <template id="product_list_template">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+
+                    <main>
+                        <div class="page">
+                            <h2>Product List Report</h2>
+
+                            <t t-call="product_list_report_baykee.render_category">
+                                <t t-set="cat" t-value="categories"/>
+                                <t t-set="level" t-value="0"/>
+                            </t>
+                        </div>
+                    </main>
+
+                </t>
+            </t>
+        </template>
+
+        <!-- Recursive category renderer -->
+        <template id="render_category">
+            <t t-foreach="cat" t-as="c">
+
+                <!-- Category Name -->
+                <div t-att-style="'margin-left: {}px; font-weight:bold; margin-top:5px;'.format(level * 20)">
+                    <t t-esc="c['category'].name"/>
+                </div>
+
+                <!-- Products under this category (table) -->
+                <t t-if="c['products']">
+                    <table class="table table-sm"
+                           t-att-style="'margin-left: {}px; width:90%; margin-top:5px; border-collapse: collapse;'.format((level * 20) + 10)">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;">Product Name</th>
+                                <th style="text-align:left;">Category</th>
+                                <th style="text-align:left;">Type</th>
+                                <th style="text-align:left;">Track Inventory</th>
+                                <th style="text-align:left;">Company</th>
+                                <th style="text-align:right;">Sale Price</th>
+                                <th style="text-align:right;">Cost Price</th>
+                                <th style="text-align:right;">On Hand</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="c['products']" t-as="p">
+                                <tr>
+                                    <td><t t-esc="p.name"/></td>
+                                    <td><t t-esc="p.categ_id.complete_name"/></td>
+
+                                    <!-- Product Type mapping -->
+                                    <td>
+                                        <t t-if="p.type == 'product'">Goods</t>
+                                        <t t-elif="p.type == 'service'">Service</t>
+                                        <t t-elif="p.type == 'consu'">Goods</t>
+                                        <t t-else="">Combo</t>
+                                    </td>
+
+                                    <!-- Track Inventory -->
+                                    <td>
+                                        <t t-if="p.tracking == 'lot'">By Lots</t>
+                                        <t t-elif="p.tracking == 'serial'">By Unique Serial Number</t>
+                                        <t t-else="">By Quantity</t>
+                                    </td>
+
+                                    <!-- Company -->
+                                    <td>
+                                        <t t-esc="p.company_id.name if p.company_id else ''"/>
+                                    </td>
+
+                                    <td style="text-align:right;"><t t-esc="p.list_price"/></td>
+                                    <td style="text-align:right;"><t t-esc="p.standard_price"/></td>
+                                    <td style="text-align:right;"><t t-esc="p.qty_available"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+
+                <!-- Subcategories -->
+                <t t-if="c['subcategories']">
+                    <t t-call="product_list_report_baykee.render_category">
+                        <t t-set="cat" t-value="c['subcategories']"/>
+                        <t t-set="level" t-value="level + 1"/>
+                    </t>
+                </t>
+
+            </t>
+        </template>
+
+    </data>
+</odoo>

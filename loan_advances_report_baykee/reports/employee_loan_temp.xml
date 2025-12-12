@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="loan_advances_report_baykee.loan_employee_report">
+            <t t-call="web.html_container">
+                <div class="header" style="border-bottom:1px solid black;font-size:11px;">
+                    <div class="row">
+                        <div class="col-5 text-left" name="expiration_date">
+                            <img t-if="company_id and company_id.logo" t-att-src="image_data_uri(company_id.logo)"
+                                 style="height:100px;width:250px;margin-bottom:15px"/>
+                        </div>
+                        <div class="col-7" name="signature">
+                            <p style="font-size:20px;font-weight:bold;color:#000000;font-family: 'Segoe UI', Arial, sans-serif;text-align:right;width:100%;margin:auto;padding:45px"
+                               t-esc="company_id.partner_id.name"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="article" style="font-size:11px;">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h3>Loan To Employees Report</h3>
+                            <br/>
+                        </div>
+                    </div>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div class="row">
+                        <div class="col-6 text-right">
+                        </div>
+                        <div class="col-6 text-right">
+                            <span class="text-right"
+                                  style="align:right; font-size:14px; font-family:Tahoma; color:black;">
+                                Period:
+                                <span t-esc="{'1': 'Jan', '2': 'Feb', '3': 'Mar', '4': 'Apr', '5': 'May', '6': 'Jun', '7': 'Jul', '8': 'Aug', '9': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'}.get(str(month), month)"/>
+                                -
+                                <span t-esc="year"/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 text-right">
+                        </div>
+                        <div class="col-6 text-right">
+                            <span class="text-right"
+                                  style="align:right; font-size:14px; font-family:Tahoma; color:black;">
+                                Division:
+                                <span t-esc="department"/>
+                            </span>
+                        </div>
+                    </div>
+                    <table class="table table-bordered mb64" style="width:100%;">
+                        <tr style="background-color:#f48531;color:white;">
+                            <th style="text-align:center; width:5%;">Sr#</th>
+                            <th style="text-align:center; width:20%;">Employee</th>
+                            <th style="text-align:center; width:20%;">Designation</th>
+                            <th style="text-align:center; width:20%;">Department</th>
+                            <th style="text-align:center; width:15%;">Payment Date</th>
+                            <th style="text-align:center; width:10%;">Total Amount Given</th>
+                            <th style="text-align:center; width:10%;">Monthly Installment</th>
+                            <th style="text-align:center; width:10%;">Balance</th>
+                        </tr>
+                        <t t-set="i" t-value="1"/>
+                        <t t-foreach="docs" t-as="loan">
+                            <tr style="font-size:12px;">
+                                <td style="text-align:center">
+                                    <span t-esc="i"/>
+                                </td>
+                                <td style="text-align:left">
+                                    <span t-esc="loan.employee_id.name"/>
+                                </td>
+                                <td style="text-align:left">
+                                    <span t-esc="loan.employee_id.job_title or 'N/A'"/>
+                                </td>
+                                <td style="text-align:left">
+                                    <span t-esc="loan.department_id.name"/>
+                                </td>
+                                <td style="text-align:left">
+                                    <span t-esc="loan.payment_date"/>
+                                </td>
+                                <td style="text-align:right">
+                                    <span t-esc="'{:,.0f}'.format(loan.loan_amount)"/>
+                                </td>
+                                <td style="text-align:right">
+                                    <span t-esc="'{:,.0f}'.format(loan.loan_amount / loan.installment if loan.installment else 0)"/>
+                                </td>
+                                <td style="text-align:right">
+                                    <span t-esc="'{:,.0f}'.format(loan.balance_amount)"/>
+                                </td>
+                                <t t-set="i" t-value="i+1"/>
+                            </tr>
+                        </t>
+                        <tr t-if="not docs">
+                            <td colspan="8" class="text-center">No records found</td>
+                        </tr>
+                        <tr style="background-color:#f48531;color:white;">
+                            <t t-set="total_given" t-value="0"/>
+                            <t t-set="total_install" t-value="0"/>
+                            <t t-set="total_bal" t-value="0"/>
+                            <t t-foreach="docs" t-as="loan">
+                                <t t-set="total_given" t-value="total_given + loan.loan_amount"/>
+                                <t t-set="total_install" t-value="total_install + (loan.loan_amount / loan.installment if loan.installment else 0)"/>
+                                <t t-set="total_bal" t-value="total_bal + loan.balance_amount"/>
+                            </t>
+                            <td colspan="5" class="text-right">
+                                <b>Total</b>
+                            </td>
+                            <td class="text-right">
+                                <strong>
+                                    <span t-esc="'{:,.0f}'.format(total_given)"/>
+                                </strong>
+                            </td>
+                            <td class="text-right">
+                                <strong>
+                                    <span t-esc="'{:,.0f}'.format(total_install)"/>
+                                </strong>
+                            </td>
+                            <td class="text-right">
+                                <strong>
+                                    <span t-esc="'{:,.0f}'.format(total_bal)"/>
+                                </strong>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

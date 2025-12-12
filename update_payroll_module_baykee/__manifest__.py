@@ -1,0 +1,21 @@
+{
+    'name': 'Update Payroll Module Baykee',
+    'version': '1.0',
+    'summary': 'Payroll Module Baykee',
+    'description': 'Payroll Module Baykee',
+    'category': 'Payroll',
+    'author': 'Danish Khalid',
+    'website': 'https://www.kknetworks.com.pk',
+    'depends': ['hr_payroll', 'hr', 'hr_work_entry', 'hr_contract'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_sequence.xml',
+        'data/ir_cron.xml',
+        'wizard/skip_installment.xml',
+        'views/payslip_view.xml',
+        'views/hr_payroll_structure.xml',
+        'views/advance_loan.xml',
+    ],
+    'installable': True,
+    'auto_install': False,
+}

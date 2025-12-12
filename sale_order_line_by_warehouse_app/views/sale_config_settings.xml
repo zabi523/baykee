@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+            <field name="name">res.config.settings.form.inherit.allow.warehouse</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Insert in Quotations & Orders block -->
+                <xpath expr="//block[@name='quotation_order_setting_container']" position="inside">
+                    <setting id="allow_warehouse_setting"
+                             string="Allow Warehouse per Order Line"
+                             help="Enable this option to allow selecting different warehouses on each sale order line.">
+                        <field name="allow_warehouse"/>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

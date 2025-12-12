@@ -1,0 +1,84 @@
+<odoo>
+    <data>
+        <template id="categ_list">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+
+                    <!-- ✅ CUSTOM PAGE MARGIN CONTROL -->
+                    <style>
+                        @page {
+                            size: A4;
+                            margin-top: 5mm;
+                            margin-bottom: 10mm;
+                            margin-left: 12mm;
+                            margin-right: 12mm;
+                        }
+                        .page {
+                            padding: 0mm;
+                        }
+                    </style>
+                    <div class="page">
+                        <h2>Product Category List</h2>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left;">Category</th>
+                                    <th style="text-align:left;">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="categories" t-as="c">
+                                    <tr>
+                                        <td style="width:30%;">
+                                            <span t-att-style="
+                                                'margin-left:%dpx; color:%s' % (
+                                                    c['level'] * 15,
+                                                    '#0000FF' if c['level']==0 else
+                                                    '#268ADE' if c['level']==1 else
+                                                    '#A52A2A' if c['level']==2 else
+                                                    'black'
+                                                )
+                                            ">
+                                                <t t-esc="c['name']"/>
+                                            </span>
+                                        </td>
+
+                                        <!-- Details for 3rd level -->
+                                        <t t-if="c['level'] == 2">
+                                            <td>
+                                                <table style="width:100%; font-size:12px;">
+                                                    <tr>
+                                                        <td style="width:50%; vertical-align:top;">
+                                                            <b>Costing Method:</b> <t t-esc="c.get('cost_method')"/><br/>
+                                                            <b>Price Difference Account:</b> <t t-esc="c.get('price_diff')"/><br/>
+                                                            <b>Income Account:</b> <t t-esc="c.get('income_account')"/><br/>
+                                                            <b>Expense Account:</b> <t t-esc="c.get('expense_account')"/><br/>
+                                                            <b>Downpayment Account:</b> <t t-esc="c.get('downpayment_account')"/>
+                                                        </td>
+                                                        <td style="width:50%; vertical-align:top;">
+                                                            <b>Stock Valuation Account:</b> <t t-esc="c.get('stock_valuation_account')"/><br/>
+                                                            <b>Stock Journal:</b> <t t-esc="c.get('stock_journal')"/><br/>
+                                                            <b>Stock Input Account:</b> <t t-esc="c.get('stock_input_account')"/><br/>
+                                                            <b>Stock Output Account:</b> <t t-esc="c.get('stock_output_account')"/><br/>
+                                                            <b>Production Account:</b> <t t-esc="c.get('production_account')"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </t>
+
+                                        <t t-if="c['level'] != 2">
+                                            <td></td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

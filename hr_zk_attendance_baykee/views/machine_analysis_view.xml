@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_zk_report_daily_attendance_tree" model="ir.ui.view">
+            <field name="name">zk.report.daily.attendance.tree</field>
+            <field name="model">zk.report.daily.attendance</field>
+            <field name="arch" type="xml">
+                <list string="Attendance">
+                    <field name="punching_day"/>
+                    <field name="name"/>
+                    <field name="attendance_type"/>
+                    <field name="punching_time"/>
+                    <field name="location_device"/>
+
+                </list>
+            </field>
+        </record>
+
+        <record id="action_zk_report_daily_attendance" model="ir.actions.act_window">
+            <field name="name">Attendance Analysis</field>
+            <field name="res_model">zk.report.daily.attendance</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem id="menu_zk_attendance_view" name="Attendance log" action="action_zk_report_daily_attendance"
+                  parent="zk_machine_menu"
+                  sequence="2"/>
+
+
+        <record id="view_zk_attendance_wizard_form" model="ir.ui.view">
+            <field name="name">zk.attendance.wizard.form</field>
+            <field name="model">zk.attendance.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add Attendance Log">
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="punching_time"/>
+                        <field name="attendance_type"/>
+                        <field name="address_id"/>
+                        <field name="location_device"/>
+                        <field name="is_check_in"/>
+                        <field name="is_check_out"/>
+                    </group>
+                    <footer>
+                        <button string="Create Log" type="object" name="action_create_log" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_zk_attendance_wizard" model="ir.actions.act_window">
+            <field name="name">Add Attendance Log</field>
+            <field name="res_model">zk.attendance.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+         Optional menu item under Employees
+        <menuitem id="menu_zk_attendance_wizard"
+                  name="Add Attendance Log"
+                  parent="hr.menu_hr_root"
+                  action="action_zk_attendance_wizard"
+                  sequence="3"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,107 @@
+<odoo>
+    <data>
+
+        <!-- =============================
+             Inherit Sale Order Form View
+             ============================= -->
+        <record id="sale_order_form_inherit_mrp" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.mrp</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- ================= Header Fields ================= -->
+
+                <!-- Partner -->
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- Payment Term ke baad Analytic Account -->
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="analytic_account_id"
+                           options="{'no_create': true, 'no_edit': true, 'no_open': true}"
+                           readonly="1"/>
+                </xpath>
+
+                <!-- User -->
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- Team -->
+                <xpath expr="//field[@name='team_id']" position="attributes">
+                    <attribute name="options">{"no_create": true, "no_edit": true, "no_open": true}</attribute>
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- Other fields readonly -->
+                <xpath expr="//field[@name='fiscal_position_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='invoice_status']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='client_order_ref']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='tag_ids']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='campaign_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='source_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='medium_id']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='origin']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='commitment_date']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='picking_policy']" position="attributes">
+                    <attribute name="modifiers">{"readonly": [["state", "=", "sale"]]}</attribute>
+                </xpath>
+
+                <!-- ================= ORDER LINE SECTION ================= -->
+
+                <!-- Order Line me Analytic Account Field -->
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="before">
+                    <field name="analytic_account_id"
+                           string="Analytic Account"
+                           options="{'no_create': true, 'no_edit': true, 'no_open': true}"
+                           readonly="1"
+                           modifiers="{'readonly': true}"/>
+                </xpath>
+
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

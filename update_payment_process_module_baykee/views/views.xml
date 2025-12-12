@@ -1,0 +1,266 @@
+<odoo>
+    <data>
+
+        <!-- ================= FORM VIEW ================= -->
+        <record model="ir.ui.view" id="payment_process_module_baykee_form_view">
+            <field name="name">payment.process.module.baykee.form.view</field>
+            <field name="model">payment.process</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!-- Draft stage -->
+                        <button name="action_hod_approval" class="oe_highlight" string="Submit"
+                                type="object"
+                                invisible="state != 'draft'"/>
+
+                        <!-- HOD Approval -->
+                        <button name="action_accounts_approval" class="oe_highlight" string="Approved" type="object"
+                                invisible="state != 'hod'"
+                                groups="update_payment_process_module_baykee.payment_process_hod_Approval"/>
+
+                        <!-- Accounts Approval -->
+                        <button name="action_coo_approval" class="oe_highlight" string="Approved" type="object"
+                                invisible="state != 'manager'"
+                                groups="update_payment_process_module_baykee.payment_process_accounts_Approval"/>
+
+                        <!-- COO Approval -->
+                        <button name="action_ceo_approval" class="oe_highlight" string="Approved" type="object"
+                                invisible="state != 'coo'"
+                                groups="update_payment_process_module_baykee.payment_process_coo_Approval"/>
+
+                        <!-- CEO Approval -->
+                        <button name="action_approved" class="oe_highlight" string="Approved" type="object"
+                                invisible="state != 'ceo'"
+                                groups="update_payment_process_module_baykee.payment_process_ceo_Approval"/>
+
+                        <!-- Reject Buttons -->
+                        <button name="action_reject" class="btn-primary" string="Reject" type="object"
+                                invisible="not state in ['hod']"
+                                groups="update_payment_process_module_baykee.payment_process_hod_Approval"/>
+                        <button name="action_reject" class="btn-primary" string="Reject" type="object"
+                                invisible="not state in ['manager']"
+                                groups="update_payment_process_module_baykee.payment_process_accounts_Approval"/>
+                        <button name="action_reject" class="btn-primary" string="Reject" type="object"
+                                invisible="not state in ['coo']"
+                                groups="update_payment_process_module_baykee.payment_process_coo_Approval"/>
+                        <button name="action_reject" class="btn-primary" string="Reject" type="object"
+                                invisible="not state in ['ceo']"
+                                groups="update_payment_process_module_baykee.payment_process_ceo_Approval"/>
+
+                        <!-- Reset Buttons -->
+                        <button name="action_reset_to_draft" class="oe_highlight" string="Reset To Draft" type="object"
+                                invisible="state != 'hod'"
+                                groups="update_payment_process_module_baykee.payment_process_hod_Approval"/>
+                        <button name="action_reset_to_hod" class="oe_highlight" string="Reset To HOD" type="object"
+                                invisible="state != 'manager'"
+                                groups="update_payment_process_module_baykee.payment_process_accounts_Approval"/>
+                        <button name="action_reset_to_accounts" class="oe_highlight" string="Reset To Accounts"
+                                type="object" invisible="state != 'coo'"
+                                groups="update_payment_process_module_baykee.payment_process_coo_Approval"/>
+                        <button name="action_reset_to_coo" class="oe_highlight" string="Reset To COO" type="object"
+                                invisible="state != 'ceo'"
+                                groups="update_payment_process_module_baykee.payment_process_ceo_Approval"/>
+
+                        <!-- Cancel -->
+                        <button name="action_cancel" class="btn-secondary" string="Cancel" type="object"
+                                invisible="not state in ['draft','hod','manager','coo','ceo']"
+                                groups="update_payment_process_module_baykee.payment_process_cancel"/>
+
+                        <!-- Statusbar -->
+                        <field name="state" widget="statusbar" statusbar_visible="draft,hod,manager,coo,ceo,approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="amount"
+                                       readonly="state in ['cancel','approved','reject']"/>
+                                <field name="division"
+                                       readonly="state != 'draft'"
+                                       options="{'no_open':True,'no_edit':True,'no_create': True}"/>
+                                <field name="payment_mode"
+                                       readonly="state in ['cancel','approved','reject']"
+                                       options="{'no_open':True,'no_edit':True,'no_create': True}"
+                                       groups="update_payment_process_module_baykee.payment_process_show_field,
+                                          update_payment_process_module_baykee.payment_process_coo_Approval,
+                                          update_payment_process_module_baykee.payment_process_ceo_Approval"/>
+                            </group>
+                            <group>
+                                <field name="term" readonly="state != 'draft'"/>
+                                <field name="analytic_account_id" readonly="state != 'draft'"
+                                       options="{'no_open':True,'no_edit':True,'no_create': True}"/>
+                                <field name="payment_status"
+                                       readonly="state in ['cancel','approved','reject']"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="purpose" readonly="state != 'draft'"
+                                   placeholder="Enter The Purpose"/>
+                            <field name="manager_uid" invisible="1"/>
+                            <field name="manager_date_time" invisible="1"/>
+                            <field name="coo_uid" invisible="1"/>
+                            <field name="coo_date_time" invisible="1"/>
+                            <field name="ceo_uid" invisible="1"/>
+                            <field name="ceo_date_time" invisible="1"/>
+                            <field name="submit_uid" invisible="1"/>
+                            <field name="submit_date_time" invisible="1"/>
+                        </group>
+                    </sheet>
+                   <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- ================= TREE VIEW ================= -->
+        <record model="ir.ui.view" id="payment_process_module_baykee_tree_view">
+            <field name="name">payment.process.module.baykee.tree.view</field>
+            <field name="model">payment.process</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="purpose"/>
+                    <field name="amount"/>
+                    <field name="division"/>
+                    <field name="term"/>
+                    <field name="analytic_account_id"/>
+                    <field name="payment_status"/>
+                    <field name="payment_mode" groups="update_payment_process_module_baykee.payment_process_show_field,
+                                          update_payment_process_module_baykee.payment_process_coo_Approval,
+                                          update_payment_process_module_baykee.payment_process_ceo_Approval"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================= KANBAN VIEW ================= -->
+        <record id="payment_process_module_baykee_kanban_view" model="ir.ui.view">
+            <field name="name">payment_process_module_baykee_kanban_view</field>
+            <field name="model">payment.process</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column" default_order="state" sample="1">
+                    <field name="name"/>
+                    <field name="division"/>
+                    <field name="state"/>
+                    <field name="payment_mode"/>
+                    <field name="term"/>
+                    <field name="analytic_account_id"/>
+                    <field name="payment_status"/>
+                    <field name="activity_ids"/>
+                    <field name="activity_state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_dropdown_kanban dropdown" t-if="!selection_mode" groups="base.group_user">
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown"
+                                       data-display="static" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable">
+                                            <a role="menuitem" type="edit" class="dropdown-item">Edit Contract</a>
+                                        </t>
+                                        <t t-if="widget.deletable">
+                                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_hr_contract_state">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="text-muted o_kanban_record_subtitle o_hr_contract_job_id">
+                                        <strong>Amount:</strong>
+                                        <span>
+                                            <field name="amount"/>
+                                        </span>
+                                        <br/>
+                                        <strong>Payment Status:</strong>
+                                        <span style="color: red;">
+                                            <field name="payment_status"/>
+                                        </span>
+                                        <br/>
+                                        <strong>Term:</strong>
+                                        <span style="color: red;">
+                                            <field name="term"/>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="oe_clear"></div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ================= SEARCH VIEW ================= -->
+        <record id="payment_process_module_baykee_view_search" model="ir.ui.view">
+            <field name="name">payment_process_module_baykee_view_search</field>
+            <field name="model">payment.process</field>
+            <field name="arch" type="xml">
+                <search string="Activities Analysis">
+                    <filter string="Approved" name="approve" domain="[('state', '=', 'approved')]"/>
+                    <filter string="Unapproved" name="unapprove"
+                            domain="[('state', 'in', ['hod', 'manager', 'draft', 'coo', 'ceo'])]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Period" name="group_by_period"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ================= ACTION ================= -->
+        <record model="ir.actions.act_window" id="payment_process_module_action">
+            <field name="name">Payment Process</field>
+            <field name="res_model">payment.process</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{'search_default_group_by_state': 1}</field>
+            <field name="search_view_id" ref="payment_process_module_baykee_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a Payment Process
+                </p>
+                <p>
+                    A Payment Process consists of amount field and purpose field, in amount field enter amount,
+                    in purpose field enter purpose of amount.
+                </p>
+            </field>
+        </record>
+
+        <!-- ================= SEQUENCE ================= -->
+        <record id="payment_process_sequence" model="ir.sequence">
+            <field name="name">Amount Sequence</field>
+            <field name="code">payment.process</field>
+            <field name="prefix">PR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- ================= MENUS ================= -->
+        <menuitem id="payment_process_module_baykee_main_menu"
+                  name="Payment Process"
+                  sequence="10"
+                  action="payment_process_module_action"
+                  web_icon="update_payment_process_module_baykee,static/description/odoo_icon.png"/>
+
+
+        <menuitem name="Payment Process" id="payment_process_module_baykee_menu_action" sequence="1"
+                  parent="payment_process_module_baykee_main_menu"
+                  action="payment_process_module_action"/>
+
+        <menuitem name="Configuration" id="payment_process_module_baykee_configuration" sequence="2"
+                  parent="payment_process_module_baykee_main_menu"/>
+
+    </data>
+</odoo>

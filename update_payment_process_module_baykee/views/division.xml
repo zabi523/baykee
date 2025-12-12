@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record id="view_payment_division" model="ir.ui.view">
+            <field name="name">payment.division.tree</field>
+            <field name="model">payment.division</field>
+            <field name="arch" type="xml">
+                <list delete="false" editable="bottom">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                </list>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="payment_division_action_window">
+            <field name="name">Division</field>
+            <field name="res_model">payment.division</field>
+            <field name="view_mode">list</field>
+        </record>
+        <menuitem name="Division" id="payment_division_menu" parent="update_payment_process_module_baykee.payment_process_module_baykee_configuration" sequence="1"
+                  action="payment_division_action_window"/>
+    </data>
+</odoo>

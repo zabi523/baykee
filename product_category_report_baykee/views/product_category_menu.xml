@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <menuitem id="menu_print_product_category_list"
+                  name="Product Category List"
+                  parent="stock.menu_warehouse_report"
+                  sequence="60"
+                  action="action_product_category_list_report_pdf"/>
+        
+    </data>
+</odoo>

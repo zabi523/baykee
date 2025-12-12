@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_user,access.employee.user,model_hr_employee,base.group_user,1,0,0,0
+access_employee_manager,access.employee.manager,model_hr_employee,hr.group_hr_manager,1,1,1,1

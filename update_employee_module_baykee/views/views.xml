@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="update_employee_form_new" model="ir.ui.view">
+            <field name="name">update.employee.form.new</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+<<<<<<< HEAD
+
+                <!-- Insert new field after work_email -->
+                <field name="work_email" position="after">
+                    <field name="emp_address"/>
+                </field>
+
+=======
+                <!-- Using xpath for precise positioning -->
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="father_name"/>
+                </xpath>
+>>>>>>> 2104eb7 (Initial commit for custom modules)
+            </field>
+        </record>
+    </data>
+</odoo>
